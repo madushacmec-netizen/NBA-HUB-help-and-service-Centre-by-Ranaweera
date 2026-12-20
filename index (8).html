@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NBA-HUB by Ranaweera's Community Service Center: two websites, a chess puzzle, and a support desk." />
+  <title>NBA-HUB | Ranaweera's Community Service Center</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div class="cmd-modal" role="dialog" aria-label="Quick Command Search">
+      <div class="cmd-head">
+        <input type="text" id="cmdInput" placeholder="Search platforms, tools, tickets, or actions..." autocomplete="off" />
+        <button type="button" class="cmd-esc" id="closeCmdBtn">ESC</button>
+      </div>
+      <ul class="cmd-results" id="cmdResults"></ul>
+    </div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="ticker-wrap">
+        <span class="ticker-badge">LIVE</span>
+        <span id="newsTicker">NBA-HUB Community Portal — founded and built by Vihan</span>
+      </div>
+      <div class="topbar-links">
+        <button type="button" class="top-cmd-btn" id="openCmdBtn">Quick Search <kbd>Ctrl K</kbd></button>
+        <span>|</span>
+        <a href="https://nba-hub.xyz.lk/" target="_blank" rel="noopener">nba-hub.xyz.lk</a>
+        <span>|</span>
+        <a href="https://thestemarathon.github.io/NBA-HUB-Chess.com/" target="_blank" rel="noopener">NBA-HUB-Chess.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <div class="brand-mark">N</div>
+        <div>
+          <strong>NBA-HUB</strong>
+          <small>Ranaweera's Community Service Center</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#platforms">Platforms</a>
+        <a href="#chess-lab">Chess Lab</a>
+        <a href="#snapshots">Snapshots</a>
+        <a href="#status">Status</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#support">Support Desk</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline icon-btn" type="button" id="themeToggleBtn" title="Switch Dark/Light Mode">&#9788;</button>
+        <button class="btn btn-outline" type="button" id="scrollAuthBtn">Sign In</button>
+        <a class="btn btn-primary" href="#support">Open Ticket</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">COMMUNITY SERVICE CENTER &bull; FOUNDED BY VIHAN</span>
+          <h1>Next-Gen Digital Hub & Community Service Center.</h1>
+          <p>
+            Welcome to the <strong>NBA-HUB Website by Ranaweera's Community Service Center</strong>.
+            Whether you need technical help, spotted a bug, or want new features on
+            <strong>nba-hub.xyz.lk</strong> or <strong>NBA-HUB-Chess.com</strong>—submit your request here and I'll build the fix.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#support">Submit Request / Report</a>
+            <a class="btn btn-ghost" href="#chess-lab">Try Live Chess Puzzle</a>
+            <a class="btn btn-ghost" href="#snapshots">Inspect Live Sites</a>
+          </div>
+        </div>
+
+        <!-- Unified Sign-In Panel -->
+        <div class="hero-panel" id="authPanel">
+          <div class="panel-header">
+            <span class="status-dot"></span>
+            <span>Sign-in options</span>
+          </div>
+          <h3>Sign in</h3>
+          <p>Pick where you want to sign in. Each button opens that site's own sign-in page in a new tab.</p>
+
+          <div class="auth-stack">
+            <button class="auth-provider" type="button" data-provider="Google" data-url="https://nba-hub.xyz.lk/">
+              <span class="provider-icon">G</span> Sign in with Google
+            </button>
+            <button class="auth-provider" type="button" data-provider="GitHub" data-url="https://nba-hub.xyz.lk/">
+              <span class="provider-icon">GH</span> Sign in with GitHub
+            </button>
+            <button class="auth-provider" type="button" data-provider="NBA-HUB (nba-hub.xyz.lk)" data-url="https://nba-hub.xyz.lk/">
+              <span class="provider-icon">N</span> Sign in with nba-hub.xyz.lk
+            </button>
+            <button class="auth-provider" type="button" data-provider="NBA-HUB-Chess.com" data-url="https://thestemarathon.github.io/NBA-HUB-Chess.com/">
+              <span class="provider-icon">&#9822;</span> Sign in with NBA-HUB-Chess.com
+            </button>
+          </div>
+          <div id="authStatus" class="auth-feedback">
+            This page does not log you in itself. Google and GitHub sign-in happen on the NBA-HUB portal.
+          </div>
+        </div>
+      </div>
+
+      <!-- Enterprise Metrics Strip -->
+      <div class="container">
+        <div class="stats-bar">
+          <div class="stat-item"><strong>2</strong><span>Connected websites</span></div>
+          <div class="stat-item"><strong>4</strong><span>Sign-in options</span></div>
+          <div class="stat-item"><strong>3</strong><span>Request types</span></div>
+          <div class="stat-item"><strong>1</strong><span>Founder answering them</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connected Websites -->
+    <section id="platforms" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">DIGITAL ECOSYSTEM</span>
+          <h2>Our Websites</h2>
+          <p>Launch any platform directly or jump straight to its support queue.</p>
+        </div>
+
+        <div class="platforms-grid">
+          <div class="platform-card tilt-card">
+            <div class="platform-top">
+              <span class="badge-blue">Flagship site</span>
+              <span class="domain-text">nba-hub.xyz.lk</span>
+            </div>
+            <h3>NBA-HUB</h3>
+            <p>The fan portal built by Vihan: news, trivia, community posts, players, teams and arenas.</p>
+            <div class="platform-actions">
+              <a class="btn btn-primary" href="https://nba-hub.xyz.lk" target="_blank" rel="noopener">Launch nba-hub.xyz.lk &rarr;</a>
+              <a class="btn btn-outline" href="#snapshots">Live Snapshot</a>
+            </div>
+          </div>
+
+          <div class="platform-card tilt-card">
+            <div class="platform-top">
+              <span class="badge-amber">Free chess</span>
+              <span class="domain-text">thestemarathon.github.io/NBA-HUB-Chess.com</span>
+            </div>
+            <h3>NBA-HUB-Chess.com</h3>
+            <p>Play Stockfish or a friend, solve puzzles and learn with coaches, with no membership fee.</p>
+            <div class="platform-actions">
+              <a class="btn btn-primary" href="https://thestemarathon.github.io/NBA-HUB-Chess.com/" target="_blank" rel="noopener">Play Chess Now &rarr;</a>
+              <a class="btn btn-outline" href="#chess-lab">Interactive Preview</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Chess Puzzle Preview -->
+    <section id="chess-lab" class="section section-alt">
+      <div class="container chess-layout">
+        <div>
+          <span class="section-tag">INTERACTIVE PREVIEW</span>
+          <h2>NBA-HUB-Chess.com Tactics Lab</h2>
+          <p>
+            Test your chess vision right here! Find the <strong>Checkmate in 1</strong> move for White,
+            then launch the full game on <strong>NBA-HUB-Chess.com</strong>.
+          </p>
+          <div class="puzzle-box">
+            <div class="puzzle-prompt" id="puzzlePrompt">White to move: Click the White Rook, then click its winning square!</div>
+            <div class="puzzle-actions">
+              <button type="button" class="btn btn-outline" id="resetPuzzleBtn">Reset Board</button>
+              <a class="btn btn-primary" href="https://thestemarathon.github.io/NBA-HUB-Chess.com/" target="_blank" rel="noopener">Full Chess Site &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="chessboard-wrap">
+          <div id="miniChessBoard" class="mini-board" aria-label="Interactive Chess Puzzle"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Website Snapshots -->
+    <section id="snapshots" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">PREVIEWS</span>
+          <h2>Website Snapshots</h2>
+          <p>Screenshots of both sites, taken Dec 20, 2026. Use "Open live site" to see the latest version.</p>
+        </div>
+
+        <div class="snapshots-grid">
+          <figure class="browser-window">
+            <div class="browser-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="address-bar">https://nba-hub.xyz.lk</div>
+              <a class="open-tab" href="https://nba-hub.xyz.lk/" target="_blank" rel="noopener">Open live site &#8599;</a>
+            </div>
+            <a class="shot-link" href="https://nba-hub.xyz.lk/" target="_blank" rel="noopener">
+              <img src="shots/hub.jpg" alt="Screenshot of the NBA-HUB website" loading="lazy">
+            </a>
+          </figure>
+
+          <figure class="browser-window">
+            <div class="browser-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="address-bar">https://thestemarathon.github.io/NBA-HUB-Chess.com/</div>
+              <a class="open-tab" href="https://thestemarathon.github.io/NBA-HUB-Chess.com/" target="_blank" rel="noopener">Open live site &#8599;</a>
+            </div>
+            <a class="shot-link" href="https://thestemarathon.github.io/NBA-HUB-Chess.com/" target="_blank" rel="noopener">
+              <img src="shots/chess.jpg" alt="Screenshot of the NBA-HUB Chess website" loading="lazy">
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Status & Roadmap -->
+    <section id="status" class="section section-alt">
+      <div class="container two-col-enterprise">
+        <div>
+          <span class="section-tag">INFRASTRUCTURE</span>
+          <h2>System Status</h2>
+          <p class="sub-mb">Checks whether each site answers from your browser right now.</p>
+
+          <div class="status-board">
+            <div class="status-row">
+              <div>
+                <strong>NBA-HUB Portal</strong>
+                <small>nba-hub.xyz.lk</small>
+              </div>
+              <span class="status-pill checking" id="statusMain">Checking...</span>
+            </div>
+
+            <div class="status-row">
+              <div>
+                <strong>NBA-HUB-Chess.com</strong>
+                <small>thestemarathon.github.io/NBA-HUB-Chess.com</small>
+              </div>
+              <span class="status-pill checking" id="statusChess">Checking...</span>
+            </div>
+
+            <div class="status-row">
+              <div>
+                <strong>Support desk</strong>
+                <small>Request form below</small>
+              </div>
+              <span class="status-pill online">Open</span>
+            </div>
+
+            <div class="status-footer">
+              <span id="lastCheckedText">Not checked yet</span>
+              <button type="button" class="btn btn-outline" id="refreshStatusBtn">Check now</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="roadmap">
+          <span class="section-tag">CHANGELOG</span>
+          <h2>Build Roadmap</h2>
+          <p class="sub-mb">What's shipped and what's coming next.</p>
+
+          <div class="timeline-list">
+            <div class="timeline-card">
+              <span class="road-badge done">SHIPPED v1.0</span>
+              <h3>NBA-HUB &amp; NBA-HUB-Chess.com Launch</h3>
+              <p>Deployed both core sites and linked them under one brand.</p>
+            </div>
+
+            <div class="timeline-card">
+              <span class="road-badge active">LIVE v3.0</span>
+              <h3>Enterprise CSC Portal + Chess Tactics Lab</h3>
+              <p>Added Ctrl+K search, a support desk, dark mode and an interactive chess puzzle.</p>
+            </div>
+
+            <div class="timeline-card">
+              <span class="road-badge next">NEXT v4.0</span>
+              <h3>Cloud OAuth &amp; Multiplayer Tournaments</h3>
+              <p>Connecting real cross-site accounts and live chess tournament brackets.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support Desk & Ticket Tracker -->
+    <section id="support" class="section">
+      <div class="container support-layout">
+        <div class="support-info">
+          <span class="section-tag">SERVICE DESK</span>
+          <h2>Send a Request or Report</h2>
+          <p>
+            Found a bug, need help, or want a new feature on any of our websites? Send a ticket below. Tickets you send from this device are listed here so you can look them up by ID.
+          </p>
+
+          <div class="tracker-card">
+            <h4>Look up a ticket from this device</h4>
+            <div class="tracker-row">
+              <input type="text" id="ticketLookupInput" placeholder="Enter Ticket ID (e.g. 4821)" />
+              <button type="button" class="btn btn-primary" id="ticketLookupBtn">Track</button>
+            </div>
+            <div id="ticketLookupResult" class="lookup-result"></div>
+          </div>
+        </div>
+
+        <div class="ticket-box">
+          <form id="reportForm">
+            <div class="form-row">
+              <label>
+                Your Name *
+                <input type="text" name="name" required maxlength="60" placeholder="Alex" />
+              </label>
+              <label>
+                Website *
+                <select name="site">
+                  <option value="NBA-HUB (nba-hub.xyz.lk)">NBA-HUB (nba-hub.xyz.lk)</option>
+                  <option value="NBA-HUB-Chess.com">NBA-HUB-Chess.com</option>
+                  <option value="Both / General">Both / General</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Category *
+                <select name="type">
+                  <option value="Bug Report">Bug Report</option>
+                  <option value="Help Request">Help Request</option>
+                  <option value="Feature Idea">Feature Idea</option>
+                </select>
+              </label>
+              <label>
+                Priority
+                <select name="priority">
+                  <option value="Normal">Normal</option>
+                  <option value="High">High</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Email or handle (optional)
+              <input type="text" name="contact" maxlength="100" placeholder="alex@example.com" />
+            </label>
+
+            <label>
+              Details *
+              <textarea name="details" rows="4" required maxlength="2000" placeholder="Describe the issue or feature request..."></textarea>
+            </label>
+
+            <button class="btn btn-primary btn-full" type="submit">Submit Support Ticket</button>
+            <div id="formStatus" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+
+          <div id="recentReportsWrap" class="ticket-history" hidden>
+            <div class="history-head">
+              <h4>Your tickets (saved on this device)</h4>
+              <button type="button" id="clearTicketsBtn" class="text-btn">Clear history</button>
+            </div>
+            <ul id="recentReports"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>NBA-HUB &bull; Ranaweera's Community Service Center</strong>
+        <p>Founded and maintained by Vihan.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://nba-hub.xyz.lk/" target="_blank" rel="noopener">nba-hub.xyz.lk</a>
+        <a href="https://thestemarathon.github.io/NBA-HUB-Chess.com/" target="_blank" rel="noopener">NBA-HUB-Chess.com</a>
+        <a href="#support">Support Desk</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
